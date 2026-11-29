@@ -1,0 +1,19 @@
+[project]
+name = "streamstore"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "jude-craft", email = "derekjude254@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "confluent-kafka>=2.16.2",
+]
+
+[project.scripts]
+streamstore = "streamstore:main"
+
+[build-system]
+requires = ["uv_build>=0.12.24,<0.13.0"]
+build-backend = "uv_build"
