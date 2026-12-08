@@ -1,4 +1,4 @@
-# StreamStore: Real-Time Order Event Streaming with Apache Kafka
+# OrderPulse: Real-Time Order Event Streaming with Apache Kafka
 
 A local event-streaming demo inspired by the order pipelines behind apps like Uber Eats and Glovo. It shows how independent services can publish, transport, and consume live order events using **Apache Kafka (KRaft mode)**, **Docker Compose**, and **Python**.
 
