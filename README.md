@@ -11,7 +11,7 @@ A local event-streaming demo inspired by the order pipelines behind apps like Ub
 ## Project Structure
 
 ```text
-StreamStore/
+OrderPulse/
 ├── docker-compose.yml              # Kafka (KRaft) broker, Kafka UI, persistent volume
 ├── pyproject.toml                  # Project metadata and dependencies (managed by uv)
 ├── uv.lock                         # Locked dependency versions
