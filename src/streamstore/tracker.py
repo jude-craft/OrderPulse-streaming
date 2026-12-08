@@ -25,7 +25,8 @@ try:
         
         value = msg.value().decode("utf-8")
         order = json.loads(value)
-        print(f"Received order: {order['quantity']} x {order['item']} from {order['user']}")
+        items = ", ".join(f"{i['quantity']} x {i['name']}" for i in order["items"])
+        print(f"{order['restaurant']['name']} | {order['customer']['customer_id']} | {items} | KES {order['total_amount']}")
 except KeyboardInterrupt:
     print("\n Stopping consumer")
     
