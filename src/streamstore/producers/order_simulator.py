@@ -10,8 +10,8 @@ from datetime import datetime, timedelta, timezone
 from confluent_kafka import KafkaError, KafkaException, Producer
 from confluent_kafka.admin import AdminClient, NewTopic
 
-BOOTSTRAP_SERVERS = "localhost:9092"
-TOPIC = "orders"
+from streamstore.config import KAFKA_BOOTSTRAP as BOOTSTRAP_SERVERS, ORDERS_TOPIC as TOPIC
+
 NUM_PARTITIONS = 3
 NUM_CUSTOMERS = 300
 LATE_EVENT_PROBABILITY = 0.03   # share of events that arrive late
