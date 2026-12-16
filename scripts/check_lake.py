@@ -4,7 +4,7 @@ import duckdb
 from streamstore import config
 
 con = duckdb.connect()
-uri = config.LAKE_ORDERS_PATH.replace("s3a://", "s3://")   # DuckDB uses s3://
+uri = config.LAKE_ORDERS_PATH.replace("s3a://", "s3://")  
 
 if uri.startswith("s3://"):
     access_key = config.require("S3_ACCESS_KEY")
