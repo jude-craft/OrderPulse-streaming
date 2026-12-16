@@ -1,23 +1,23 @@
-"""Job: write every parsed order event to a Parquet data lake."""
+"""Lake sink: write every parsed order event to Parquet in the data lake."""
+from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
+from pyspark.sql.streaming import StreamingQuery
 
 from streamstore.config import CHECKPOINT_DIR, LAKE_ORDERS_PATH
 from streamstore.streaming.sources import read_orders
 from streamstore.streaming.spark_session import create_spark
 
 
-def main() -> None:
-    spark = create_spark("streamstore-lake")
-
+def start_lake_sink(spark: SparkSession) -> StreamingQuery:
     events = (
         read_orders(spark)
-        .withColumn("event_date", F.to_date("event_time"))   # partition column (UTC)
-        .withColumn("ingested_at", F.current_timestamp())    # when the lake received it
+        .withColumn("event_date", F.to_date("event_time"))   
+        .withColumn("ingested_at", F.current_timestamp())    
     )
-
-    query = (
-        events.coalesce(1)                                   # fewer, larger files per batch
+    return (
+        events.coalesce(1)                                   
         .writeStream
+        .queryName("orders_to_lake")
         .format("parquet")
         .outputMode("append")
         .option("path", str(LAKE_ORDERS_PATH))
@@ -27,6 +27,10 @@ def main() -> None:
         .start()
     )
 
+
+def main() -> None:
+    spark = create_spark("streamstore-lake")
+    query = start_lake_sink(spark)
     try:
         query.awaitTermination()
     except KeyboardInterrupt:
